@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="A simple realtime multiplayer room lobby.">
+  <title>Poker — Room Lobby</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">poker<span>.</span></a>
+      <span class="status"><i></i> ROOM LOBBY</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">MULTIPLAYER STARTER</p>
+      <h1>Make a room.<br><span>Bring your people.</span></h1>
+      <p class="sub">A simple realtime lobby. Create a room or join one with a code.</p>
+    </section>
+
+    <section class="panel setup" id="setup">
+      <label for="name">DISPLAY NAME</label>
+      <input id="name" maxlength="18" placeholder="Your name" autocomplete="nickname">
+      <div class="actions">
+        <button id="create" class="primary">Create room</button>
+      </div>
+      <div class="join-row">
+        <input id="room-code" maxlength="5" placeholder="ROOM CODE" aria-label="Room code">
+        <button id="join" class="secondary">Join room</button>
+      </div>
+      <p class="notice" id="notice" role="status"></p>
+    </section>
+
+    <section class="panel room hidden" id="room">
+      <div class="room-heading">
+        <div><p class="eyebrow">YOUR ROOM</p><h2 id="room-title">—</h2></div>
+        <button id="copy" class="secondary small">Copy invite</button>
+      </div>
+      <p class="sub">Share the code with the people you want to invite.</p>
+      <div class="players-heading"><h3>Players</h3><span id="player-count">0 / 6</span></div>
+      <ul id="players" class="players"></ul>
+      <button id="ready" class="primary ready-button">Mark me ready</button>
+      <div class="chat">
+        <h3>Room chat</h3>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" maxlength="300" placeholder="Write a message…" autocomplete="off">
+          <button class="secondary" type="submit">Send</button>
+        </form>
+      </div>
+      <p class="notice" id="room-notice" role="status"></p>
+    </section>
+
+    <footer>Built as a small open-source learning project.</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
