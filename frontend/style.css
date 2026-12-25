@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #101713;
+  --panel: #18221c;
+  --panel-2: #202d25;
+  --text: #edf4ed;
+  --muted: #9aa99d;
+  --accent: #b7f36b;
+  --border: #2b3a30;
+  font-family: Manrope, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 0%, #233629 0, var(--bg) 55%);
+}
+button, input { font: inherit; }
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease, background .15s ease;
+}
+button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  color: var(--text);
+  background: #101813;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+input::placeholder { color: #718076; }
+.shell { width: min(680px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 34px; }
+.topbar, .room-heading, .players-heading, .join-row, .chat-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { color: var(--text); font-size: 23px; font-weight: 800; text-decoration: none; letter-spacing: -1px; }
+.brand span { color: var(--accent); }
+.status, .eyebrow, label, .players-heading span {
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+.status { display: flex; align-items: center; gap: 8px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px #b7f36b88; }
+.intro { padding: 72px 0 30px; }
+.eyebrow { color: var(--accent); }
+h1 { margin: 13px 0; font-size: clamp(40px, 8vw, 64px); line-height: 1.04; letter-spacing: -3px; }
+h1 span { color: var(--accent); }
+.sub { color: var(--muted); line-height: 1.7; font-size: 14px; }
+.panel { padding: 25px; border: 1px solid var(--border); border-radius: 19px; background: #18221ceF; box-shadow: 0 22px 70px #0003; }
+label { display: block; margin-bottom: 10px; }
+.actions { margin: 12px 0; }
+.primary { width: 100%; color: #15200f; background: var(--accent); }
+.secondary { color: var(--text); background: var(--panel-2); border: 1px solid var(--border); }
+.join-row { margin-top: 12px; }
+.join-row input { text-transform: uppercase; font: 13px 'DM Mono', monospace; letter-spacing: 2px; }
+.notice { min-height: 20px; margin: 12px 0 0; color: var(--accent); font-size: 13px; }
+.hidden { display: none; }
+.room { margin-top: 8px; }
+.room-heading h2 { margin: 4px 0; font: 28px 'DM Mono', monospace; letter-spacing: 4px; }
+.small { padding: 10px 12px; font-size: 12px; }
+.players-heading { margin-top: 26px; }
+h3 { font-size: 14px; }
+.players { list-style: none; padding: 0; margin: 10px 0 18px; }
+.players li { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.player-ready, .player-waiting { font: 10px 'DM Mono', monospace; letter-spacing: .8px; }
+.player-ready { color: var(--accent); }
+.player-waiting { color: var(--muted); }
+.ready-button { margin-bottom: 24px; }
+.ready-button.is-ready { color: var(--text); background: #314238; border: 1px solid #536a58; }
+.chat { border-top: 1px solid var(--border); padding-top: 12px; }
+.messages { height: 150px; overflow-y: auto; padding: 8px 12px; border-radius: 10px; background: #101813; }
+.messages p { margin: 7px 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.messages strong { color: var(--accent); }
+.system-message { color: var(--muted); font-style: italic; }
+.chat-form { margin-top: 10px; }
+.chat-form button { padding-inline: 16px; }
+footer { padding: 28px 0 0; text-align: center; color: #718076; font-size: 12px; }
+@media (max-width: 480px) {
+  .intro { padding-top: 52px; }
+  .panel { padding: 19px; }
+  .join-row { align-items: stretch; }
+  .join-row button { padding-inline: 12px; }
+}
